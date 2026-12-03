@@ -204,3 +204,90 @@ let nestedDestructuring = ["one", "two", "three", ["wer", "cat", "man"]];
 const [ones, , , [oneone]] = nestedDestructuring;
 
 console.log(ones, oneone);
+
+// short circuiting
+
+console.log("-----SHORT CIRCUITING-----");
+
+console.log("--- || ---- oparator");
+
+// it will take first true value and  stop code excutions
+
+// short circuting will find boleand value true or false
+
+console.log("short circuting will find boleand value true or false");
+console.log(undefined || 0 || "" || null || "jonas" || 23);
+console.log("-----");
+
+// result jonas becouse it find it try
+
+const firstValue = 0;
+
+const result = firstValue || "Soyeb ahmed";
+
+console.log(result);
+
+// && oparator
+
+console.log(
+  "&& oparator will find first falsy value. if find true it will skip to next",
+);
+console.log("--- && ---");
+
+console.log(3 && "jonas");
+
+console.log("hello" && 23 && null && "jonas"); // null
+
+const resturantMember = 10;
+
+resturantMember && console.log("serve the food");
+
+console.log("--------------");
+
+// ??  is null and undefine Not 0 or ''
+
+console.log("---- ?? (Nulish oparator) ----");
+
+const price = 0;
+
+console.log(price || "you have good value of price"); // wrong
+
+console.log(price ?? "you have good value of price"); // right
+
+console.log(price ? price : "your cart is empty");
+
+// Logical assignment operators
+
+console.log("---Logical assignment oparators---");
+
+// if the variable is falsy then assing a variable and value in logical oparator
+
+const car1 = {
+  name: "Mustung",
+  price: 10,
+  modelName: "x-ere2",
+};
+
+const car2 = {
+  name: "Maruti",
+};
+
+const car3 = {
+  name: "Ferrari",
+  price: 0,
+  modelName: "f-ere2",
+};
+
+car1.price ||= 20;
+car2.price ||= 20;
+car3.price ??= 30; // use nulish oparator to show the default true price of 0 or ''
+// Nulish = null +  undefined
+console.log("car 1 price ", car1.price);
+
+console.log("car 2 price ", car2.price);
+
+console.log("car 3 price ", car3.price);
+
+// && nulish oparator
+
+console.log("&& nulish oparator", (car2.modelName &&= "Mustoun-x998")); // undefine

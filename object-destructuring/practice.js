@@ -34,6 +34,9 @@ const restaurant = {
   Categories: ${this.categories[categoriesIndex]}. 
   Estimated delivery time: ${deliveryTime}.`;
   },
+  orderPizza: function (newMenu, ...rest) {
+    return [newMenu, ...rest];
+  },
 };
 const orderStatus = restaurant.orderStatus({
   time: "22:00",
@@ -85,3 +88,88 @@ const {
 } = restaurant.openingHours;
 
 console.log(O, C);
+
+// the spread ... oparator
+
+const firstArr = [1, 2, 3];
+
+const secArr = [...firstArr, 4, 5, 6];
+
+console.log(secArr);
+
+// spread the main array
+
+console.log(...secArr);
+
+// combine two menus
+
+const copyMainMenu = [...restaurant.mainMenu];
+
+const copyStarterMenu = [...restaurant.starterMenu];
+
+const combineMenu = [...copyMainMenu, ...copyStarterMenu];
+
+console.log(...combineMenu);
+
+//Iterable only array, string, map, set not Object
+
+const str = "soyeb ahmed";
+
+console.log(...str);
+
+// object also iterrable
+
+const copyRestaurant = {
+  chickenMeat: ["Biryani", "Kabab", "Chicken Corma"],
+  ...restaurant,
+  bufellowMeat: ["Liver", "Corma", "Paya"],
+};
+
+copyRestaurant.name = "Soyeb Classico Italiano";
+
+console.log(copyRestaurant);
+
+// Rest oparator will packed other remaining value into one.
+// Rest element must be the last elements.
+
+const [aa, bb, ...Rest] = [1, 2, 3, 4, 5, 6, 7];
+
+console.log(aa, bb, ...Rest);
+
+// example from menu
+
+const [first, , , second, ...otherItem] = [
+  ...copyRestaurant.bufellowMeat,
+  ...copyRestaurant.chickenMeat,
+];
+
+const getItem = [first, second, ...otherItem];
+
+console.log(getItem);
+
+// get weekdays
+
+const { sat, ...weekdays } = restaurant.openingHours;
+
+console.log(weekdays);
+
+const weekDays = { ...weekdays };
+console.log(weekDays);
+
+//
+
+function ss(...rest) {
+  let prevValue = 0;
+  for (let i = 0; i < rest.length; i++) {
+    prevValue += rest[i];
+  }
+
+  return prevValue;
+}
+console.log(ss(1, 2, 3, 4, 5, 6));
+
+// order pizza
+
+console.log(...restaurant.orderPizza("sdf", "muy"));
+
+console.log(restaurant.orderPizza("sos"));
