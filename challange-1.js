@@ -88,22 +88,43 @@ console.log(team1 < team2 && game.team1);
 
 console.log(team1 > team2 && game.team2);
 
-console.log("---Logical and assginment oparator---");
+//######### Challange 2
 
-const playersArr = [
-  "Neuer",
-  "Pavard",
-  "Martinez",
-  "Alaba",
-  "Davies",
-  "Kimmich",
-  "Goretzka",
-  "Coman",
-  "Muller",
-  "Gnarby",
-  "Lewandowski",
-];
+//Example: "Goal 1: Lewandowski"
+//1.
 
-for (const ss of playersArr) {
-  console.log(ss);
+console.log(game.scored.entries());
+
+for (const [i, goal] of game.scored.entries()) {
+  console.log(`Goal ${i + 1}: ${goal}`);
 }
+
+//2.
+const oddsLength = Object.entries(game.odds).length;
+
+let defaultAvg = 0;
+
+for (const average of Object.values(game.odds)) {
+  defaultAvg += average;
+}
+
+console.log(`get avg ${defaultAvg / oddsLength}`);
+
+//3.
+
+for (const [key, value] of Object.entries(game.odds)) {
+  const teamStr = key === "x" ? "draw" : key;
+
+  console.log(teamStr);
+
+  console.log(`Odd of victory ${teamStr}: ${value}`);
+
+  // console.log(`Odd of victory ${(game[key] ||= key)}: ${value}`);
+}
+
+const scorers = {};
+for (const player of game.scored) {
+  scorers[player] = 1;
+}
+
+console.log(scorers);

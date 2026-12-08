@@ -291,3 +291,140 @@ console.log("car 3 price ", car3.price);
 // && nulish oparator
 
 console.log("&& nulish oparator", (car2.modelName &&= "Mustoun-x998")); // undefine
+
+console.log("---Logical and assginment oparator---");
+
+const playersArr = [
+  "Neuer",
+  "Pavard",
+  "Martinez",
+  "Alaba",
+  "Davies",
+  "Kimmich",
+  "Goretzka",
+  "Coman",
+  "Muller",
+  "Gnarby",
+  "Lewandowski",
+];
+
+for (const ss of playersArr) {
+  console.log(ss);
+}
+
+for (const ss of playersArr.entries()) {
+  console.log(ss);
+}
+
+//destructt arra
+for (const [key, value] of playersArr.entries()) {
+  console.log(key + 1, value);
+}
+
+//object looping via Object.entries, Object.keys, Object.values
+
+console.log(
+  "--- object looping via Object.entries, Object.keys, Object.values ---",
+);
+
+// object.values works in same way like Object.keys
+
+// Data needed for first part of the section
+const restaurant2 = {
+  name: "Classico Italiano",
+  location: "Via Angelo Tavanti 23, Firenze, Italy",
+  categories: ["Italian", "Pizzeria", "Vegetarian", "Organic"],
+  starterMenu: ["Focaccia", "Bruschetta", "Garlic Bread", "Caprese Salad"],
+  mainMenu: ["Pizza", "Pasta", "Risotto"],
+
+  openingHours: {
+    thu: {
+      open: 12,
+      close: 22,
+    },
+    fri: {
+      open: 11,
+      close: 23,
+    },
+    sat: {
+      open: 0, // Open 24 hours
+      close: 24,
+    },
+  },
+};
+
+const openinghours = Object.keys(restaurant2.openingHours);
+
+console.log(openinghours);
+
+let totalOpeningDay = openinghours.length;
+
+let day = "";
+
+for (const openingDays of openinghours) {
+  day += openingDays + ", ";
+}
+
+console.log(`Resturant open ${totalOpeningDay} day in ${day.slice(0, -3)}`);
+
+let getFullEntries = Object.entries(restaurant2.openingHours);
+
+console.log(getFullEntries);
+
+for (const [key, { open, close }] of getFullEntries) {
+  console.log(key, open, "----", close);
+}
+
+//Set
+
+const orderSet = new Set([
+  "haleem",
+  "biryaani",
+  "biryaani",
+  "biryaani",
+  "payaa",
+  "corma",
+  "corma",
+  "roti",
+  "roti",
+  "roti",
+]);
+
+console.log(orderSet); // will return uniqe and irritable items
+
+//retrive values
+
+for (const i of orderSet) {
+  console.log(i);
+} // looping is possible just like array
+
+console.log(orderSet.size);
+
+console.log(new Set("soyeb ahmed"));
+
+// if need array from the set
+
+const Arr = [...new Set(["a", "b", "c", "d"])];
+
+console.log(Arr);
+
+// inersections
+console.log("Set intersection");
+const setA = new Set([1, 2, 3, 4]);
+const setB = new Set([3, 4, 5, 6]);
+
+const newSet = setA.intersection(setB);
+
+console.log(newSet);
+
+const newSetArray = [...new Set(newSet)];
+
+console.log(newSetArray);
+
+console.log("Set difference"); // only take value that not available in  set 2
+
+console.log(setA.difference(setB));
+
+console.log("Set union"); // get unique value from  both sets
+
+console.log(setA.union(setB));
